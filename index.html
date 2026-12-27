@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch thu âm – Tổ Đội Vô Tri</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="dau">
+  <a class="kenh" href="./"><img src="assets/icon.svg" alt="" width="36" height="36"> Tổ Đội Vô Tri</a>
+</header>
+<main>
+  <h1>Lịch thu âm</h1>
+  <section class="loc" aria-label="Bộ lọc">
+    <label class="loc-chinh">DVLT <select id="f-dvlt"></select></label>
+    <label>Phim <select id="f-phim"></select></label>
+    <label>Tập <select id="f-tap"></select></label>
+    <label>Tiến trình <select id="f-tt"></select></label>
+    <label>File sub <select id="f-sub"><option value="">Tất cả</option><option value="1">Đã có</option><option value="0">Chưa có</option></select></label>
+    <label>File thu <select id="f-thu"><option value="">Tất cả</option><option value="0">Chưa thu</option><option value="1">Đã thu</option></select></label>
+    <label id="o-han">Hạn chót <select id="f-han"><option value="">Tất cả</option><option value="tre">Đã trễ</option><option value="7">Trong 7 ngày tới</option><option value="co">Có hạn chót</option></select></label>
+    <button id="xoa-loc" class="nut phu" hidden>Bỏ lọc</button>
+  </section>
+  <p id="tom-tat" class="mo" aria-live="polite"></p>
+  <div id="bang"></div>
+</main>
+
+<dialog id="nop">
+  <form method="dialog">
+    <h2>Nộp file thu</h2>
+    <p id="nop-cho"></p>
+    <label class="tha" id="tha">
+      <input type="file" id="nop-file" accept="audio/*,video/mp4,.wav,.mp3,.m4a,.aac,.flac,.ogg,.opus,.aif,.aiff,.wma,.mp4,.zip,.rar,.7z">
+      <strong id="ten-file">Chọn file hoặc kéo thả vào đây</strong>
+      <span class="mo">wav, mp3, m4a, flac, zip… tối đa 500 MB</span>
+    </label>
+    <p class="hoac">hoặc</p>
+    <label>Link Google Drive <input type="url" id="nop-link" placeholder="https://drive.google.com/…"></label>
+    <p class="mo">Nhớ mở quyền xem cho "Bất kỳ ai có đường liên kết".</p>
+    <div id="tien-do" hidden><progress max="100" value="0"></progress><span></span></div>
+    <p class="loi" id="nop-loi" role="alert"></p>
+    <div class="hang-nut"><button type="button" class="nut phu" id="nop-huy">Hủy</button><button type="button" class="nut" id="nop-gui">Nộp</button></div>
+  </form>
+</dialog>
+<div id="thong-bao" role="status"></div>
+<script src="config.js"></script>
+<script src="assets/chung.js"></script>
+<script src="assets/xem.js"></script>
+</body>
+</html>

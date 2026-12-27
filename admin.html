@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin – Lịch thu âm Tổ Đội Vô Tri</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="dau">
+  <a class="kenh" href="admin.html"><img src="assets/icon.svg" alt="" width="36" height="36"> Tổ Đội Vô Tri</a>
+  <nav><a href="./">Xem trang DVLT</a> <button id="dang-xuat" class="nut phu" hidden>Đăng xuất</button></nav>
+</header>
+<main>
+  <section id="dang-nhap" class="hop" hidden>
+    <h1>Đăng nhập admin</h1>
+    <form id="form-email">
+      <label>Gmail của admin <input type="email" id="email" required autocomplete="email"></label>
+      <button class="nut">Gửi mã đăng nhập</button>
+    </form>
+    <form id="form-ma" hidden>
+      <p>Nếu đây là Gmail admin, mã 6 số đã được gửi tới hộp thư. Mã dùng được trong 10 phút.</p>
+      <label>Mã đăng nhập <input id="ma" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>
+      <div class="hang-nut"><button type="button" class="nut phu" id="doi-email">Quay lại</button><button class="nut">Đăng nhập</button></div>
+    </form>
+    <p class="loi" id="dn-loi" role="alert"></p>
+  </section>
+
+  <section id="quan-ly" hidden>
+    <div class="tieu-de"><h1>Quản lý lịch</h1><button class="nut" id="them">Thêm tập</button></div>
+    <section class="loc" aria-label="Bộ lọc">
+      <label class="loc-chinh">Tìm phim, tập, DVLT <input type="search" id="tim"></label>
+      <label>Tiến trình <select id="f-tt"></select></label>
+    </section>
+    <div id="bang"></div>
+    <section class="luu-tru">
+      <h2>Nơi lưu dữ liệu</h2>
+      <p><a id="l-sheet" target="_blank" rel="noopener">Mở Google Sheet</a> <a id="l-folder" target="_blank" rel="noopener">Mở thư mục Drive</a></p>
+      <p id="gh"></p>
+      <button class="nut phu" id="sao-luu">Sao lưu lên GitHub ngay</button>
+    </section>
+  </section>
+</main>
+
+<dialog id="sua" class="rong">
+  <form id="form-sua">
+    <h2 id="sua-td">Thêm tập</h2>
+    <div class="luoi">
+      <label class="c2">Tên phim <input id="s-phim" list="ds-phim" required maxlength="200"></label>
+      <label>Tập <input id="s-tap" required maxlength="50"></label>
+    </div>
+    <datalist id="ds-phim"></datalist>
+    <fieldset>
+      <legend>File sub</legend>
+      <label>Đường dẫn <input type="url" id="s-sub" placeholder="https://…"></label>
+      <label>Hoặc tải file lên <input type="file" id="s-subfile" accept=".srt,.ass,.ssa,.vtt,.txt,.doc,.docx,.xls,.xlsx,.pdf,.zip,.rar,.7z"></label>
+      <div id="tien-do" hidden><progress max="100" value="0"></progress><span></span></div>
+    </fieldset>
+    <fieldset>
+      <legend>DVLT được phân công</legend>
+      <ul id="s-dvlt"></ul>
+      <div class="them-dvlt"><input id="s-ten" list="ds-dvlt" aria-label="Tên DVLT" placeholder="Tên DVLT, cách nhau bằng dấu phẩy"><button type="button" class="nut phu" id="s-them">Thêm</button></div>
+      <datalist id="ds-dvlt"></datalist>
+    </fieldset>
+    <div class="luoi">
+      <label>Tiến trình <select id="s-tt"></select></label>
+      <label id="o-ngay">Ngày đăng <input type="date" id="s-ngay"></label>
+      <label>Hạn chót (để trống thì DVLT không thấy) <input type="date" id="s-han"></label>
+    </div>
+    <p class="loi" id="s-loi" role="alert"></p>
+    <div class="hang-nut"><button type="button" class="nut xoa" id="s-xoa">Xóa tập</button><button type="button" class="nut phu" id="s-huy">Hủy</button><button class="nut" id="s-luu">Lưu</button></div>
+  </form>
+</dialog>
+<div id="thong-bao" role="status"></div>
+<script src="config.js"></script>
+<script src="assets/chung.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
